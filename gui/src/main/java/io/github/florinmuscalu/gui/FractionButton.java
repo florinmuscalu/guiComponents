@@ -243,19 +243,18 @@ public class FractionButton  extends ConstraintLayout implements View.OnClickLis
 
     public void setChecked(boolean checked) {
         isChecked = checked;
-        try {
-            getBackground().setColorFilter(null);
+        Drawable background = getBackground(); // android:background is optional
+        if (background != null) {
+            background.setColorFilter(null);
             button.getBackground().setColorFilter(new PorterDuffColorFilter(Color.rgb(10, 10, 10), PorterDuff.Mode.ADD));
-        } catch (Exception ignored) {}
+        }
         if (!isCheckbox) return;
         CheckBox c = findViewWithTag(getResources().getString(R.string.gui_FractionButton_checkbox));
         c.setChecked(isChecked);
-        try {
-            if (isChecked) {
-                getBackground().setColorFilter(new PorterDuffColorFilter(checkedColor, PorterDuff.Mode.SRC));
-                button.getBackground().setColorFilter(new PorterDuffColorFilter(checkedColor, PorterDuff.Mode.SRC));
-            }
-        } catch (Exception ignored) {}
+        if (isChecked && background != null) {
+            background.setColorFilter(new PorterDuffColorFilter(checkedColor, PorterDuff.Mode.SRC));
+            button.getBackground().setColorFilter(new PorterDuffColorFilter(checkedColor, PorterDuff.Mode.SRC));
+        }
     }
 
     @Override
