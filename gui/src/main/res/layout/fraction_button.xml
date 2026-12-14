@@ -17,7 +17,7 @@
         android:paddingTop="0dp"
         android:paddingEnd="0dp"
         android:paddingBottom="0dp"
-        android:tag="@string/tech_zekon_guiComponents_FractionButton_view">
+        android:tag="@string/gui_FractionButton_view">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
@@ -39,7 +39,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
-                android:tag="@string/tech_zekon_guiComponents_FractionButton_integer"
+                android:tag="@string/gui_FractionButton_integer"
                 android:text="Maj"
                 android:textAlignment="center"
                 android:textSize="24sp"
@@ -55,7 +55,7 @@
                 android:foregroundGravity="bottom"
                 android:gravity="bottom"
                 android:includeFontPadding="false"
-                android:tag="@string/tech_zekon_guiComponents_FractionButton_numerator"
+                android:tag="@string/gui_FractionButton_numerator"
                 android:text="5"
                 android:textAlignment="gravity"
                 android:textSize="24sp"
@@ -72,7 +72,7 @@
                 android:foregroundGravity="top"
                 android:gravity="top"
                 android:includeFontPadding="false"
-                android:tag="@string/tech_zekon_guiComponents_FractionButton_denominator"
+                android:tag="@string/gui_FractionButton_denominator"
                 android:text="3"
                 android:textAlignment="gravity"
                 android:textSize="24sp"
@@ -89,7 +89,7 @@
                 android:buttonTint="#000000"
                 android:clickable="false"
                 android:padding="0dp"
-                android:tag="@string/tech_zekon_guiComponents_FractionButton_checkbox"
+                android:tag="@string/gui_FractionButton_checkbox"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -103,7 +103,7 @@
             android:drawableStart="@drawable/helpicon"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
-            android:tag="@string/tech_zekon_guiComponents_FractionButton_button"
+            android:tag="@string/gui_FractionButton_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
