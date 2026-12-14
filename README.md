@@ -1,130 +1,73 @@
-android-phone-field
-===================
+# guiComponents
 
-android-phone-field is A small UI library that allows you to create phone fields with corresponding country flags, and validate the phone number using [libphonenumber](https://github.com/googlei18n/libphonenumber) from google.
+Android widgets shared by the Real Ear Training, Real Music Dictation and Real Piano Keyboard apps.
+Java package: `io.github.florinmuscalu.gui`. Min SDK 28.
 
-![alt text](https://raw.githubusercontent.com/lamudi-gmbh/android-phone-field/master/raw/phone-field.gif "Sample App")
+| Class | What it does |
+|-------|--------------|
+| `FractionButton` | Button showing text with a numerator and denominator (for example a figured chord), with optional checkbox and help button |
+| `AppRate` | Asks for a Google Play in-app review after a number of days or launches |
 
-The library has two different fields:
+## Use
 
- * PhoneEditText : includes EditText alongside the flags spinner
- * PhoneInputLayout : includes a TextInputLayout from the design support library alongside the flags spinner 
- 
-## Features
- 
- * Displays the correct country flag if the user enters a valid international phone number
- * Allows the user to choose the country manually and only enter a national phone number
- * Allows you to choose a default country, which the field will change to automatically if the user chose a different country then cleared the field.
- * Validates the phone number 
- * Returns the valid phone number including the country code
- 
-## Usage
+The apps include the library by relative path, so clone this repository next to the app.
 
-In your module's gradle file add the following dependency, please make sure that you have jcenter in your repositories list
+`settings.gradle`:
 
-```
-compile ('com.lamudi.phonefield:phone-field:0.1.3@aar') {
-    transitive = true
-}
+```groovy
+include ':guiComponents'
+project(':guiComponents').projectDir = new File('../guiComponents/gui')
 ```
 
- In your layout you can use the PhoneInputLayout 
- 
+`app/build.gradle`:
+
+```groovy
+implementation project(':guiComponents')
+```
+
+## FractionButton
+
 ```xml
-<com.lamudi.phonefield.PhoneInputLayout
-     android:id="@+id/phone_input_layout"
-     android:layout_width="match_parent"
-     android:layout_height="wrap_content"/>
-```
- 
- or the PhoneEditText
- 
-```xml
- <com.lamudi.phonefield.PhoneEditText
-     android:id="@+id/edit_text"
-     android:layout_width="match_parent"
-     android:layout_height="wrap_content"/>
+<io.github.florinmuscalu.gui.FractionButton
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="C"
+    app:Numerator="6"
+    app:Denominator="4"
+    app:isCheckbox="true" />
 ```
 
-Then in your Activity/Fragment
+| Attribute | Default |
+|-----------|---------|
+| `android:text`, `app:Numerator`, `app:Denominator` | empty (hidden) |
+| `android:textSize` | 20px |
+| `android:textColor` | black |
+| `app:isCheckbox` | `false` |
+| `app:Checked` | `false` |
+| `app:checkedColor` | `#FF6347` |
+| `app:showHelpButton` | `false` |
+| `app:overlapPercent` | `20` |
 
- 
-```java 
-final PhoneInputLayout phoneInputLayout = (PhoneInputLayout) findViewById(R.id.phone_input_layout);
-final PhoneEditText phoneEditText = (PhoneEditText) findViewById(R.id.edit_text);
-final Button button = (Button) findViewById(R.id.submit_button);
+`setOnClickListener` handles taps on the button, `setOnHelpClick` handles taps on the help button.
 
-// you can set the hint as follows
-phoneInputLayout.setHint(R.string.phone_hint);
-phoneEditText.setHint(R.string.phone_hint);
+## AppRate
 
-// you can set the default country as follows
-phoneInputLayout.setDefaultCountry("DE");
-phoneEditText.setDefaultCountry("FR");
-
-button.setOnClickListener(new View.OnClickListener() {
-  @Override
-  public void onClick(View v) {
-    boolean valid = true;
-    
-    // checks if the field is valid 
-    if (phoneInputLayout.isValid()) {
-      phoneInputLayout.setError(null);
-    } else {
-      // set error message
-      phoneInputLayout.setError(getString(R.string.invalid_phone_number));
-      valid = false;
-    }
-
-    if (phoneEditText.isValid()) {
-      phoneEditText.setError(null);
-    } else {
-      phoneEditText.setError(getString(R.string.invalid_phone_number));
-      valid = false;
-    }
-
-    if (valid) {
-      Toast.makeText(MainActivity.this, R.string.valid_phone_number, Toast.LENGTH_LONG).show();
-    } else {
-      Toast.makeText(MainActivity.this, R.string.invalid_phone_number, Toast.LENGTH_LONG).show();
-    }
-    
-    // Return the phone number as follows
-    String phoneNumber = phoneInputLayout.getPhoneNumber();
-  }
-});
- 
+```java
+AppRate.Start(activity, 3, 3); // prompt after 3 days or 3 launches
 ```
 
-## Customization
+## Build
 
-In case the default style doesn't match your app styles, you can extend the PhoneInputLayout, or PhoneEditText and provide your own xml, but keep in mind that you have to provide a valid xml file with at least an EditText (tag = com_lamudi_phonefield_edittext) and Spinner (tag = com_lamudi_phonefield_flag_spinner), otherwise the library will throw an IllegalStateException.
-
-You can also create your own custom view by extending the PhoneField directly. 
-
-## Countries generation
-For better performance and to avoid using json data and then parse it to be used in the library, a simple nodejs is used to convert the countries.json file in raw/countries-generator/ into a plain java utility class that has static list of countries.
-
-The generation script works as follows:
 ```
-node gen.js
-
-or
-
-./gen.js
+./gradlew :gui:assembleDebug
 ```
 
-## Motivation
+Toolchain setup is in [AGENTS.md](AGENTS.md).
 
-This is probably not the the first library with the same purpose, for instance before I started working on the library I came across [IntlPhoneInput](https://github.com/Rimoto/IntlPhoneInput) which provides almost most of the functionality this library provides, however I chose to develop a new library for the following reasons: 
- 
- * This library provides two implementations of PhoneField using EditText and TextInputLayout
- * This library allows users to extend the functionality and use custom layouts if needed to match the application theme
- * This library uses a static list of countries generated from the countries.json file in the raw resources 
+## License
 
-## Attributions  
+Apache License 2.0, see [LICENSE](LICENSE).
 
- 1. Inspired by [intl-tel-input for jQuery](https://github.com/jackocnr/intl-tel-input) and [IntlPhoneInput](https://github.com/Rimoto/IntlPhoneInput)
- 2. Flag images from [GoSquared](https://www.gosquared.com/resources/flag-icons/)
- 3. Original country data from mledoze's [World countries in JSON, CSV and XML](https://github.com/mledoze/countries) which is then used to generate a plain Java file
- 4. Formatting/validation using [libphonenumber](https://github.com/googlei18n/libphonenumber)
+This repository started as a fork of [android-phone-field](https://github.com/lamudi-gmbh/android-phone-field),
+copyright 2016 Lamudi. Later changes are by Asociatia Melodic Art. The phone field is no longer part of the library;
+the tags `0.1.0` to `0.1.3` still contain it.
