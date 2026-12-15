@@ -7,6 +7,10 @@ Java package: `io.github.florinmuscalu.gui`. Min SDK 28.
 |-------|--------------|
 | `FractionButton` | Button showing text with a numerator and denominator (for example a figured chord), with optional checkbox and help button |
 | `AppRate` | Asks for a Google Play in-app review after a number of days or launches |
+| `ApiClient`, `ApiCallBack` | Posts JSON to the backend on a background thread and hands the parsed answer to a callback |
+| `AppLog` | Logs errors and warnings to Logcat and Firebase Crashlytics. The app must include Crashlytics itself |
+
+The library also holds the resources the apps share: the `btn_*`, dialog and dropdown drawables, the `accent_border` and `accent_shadow` colors, and the Raleway font (`@font/ralewey`).
 
 ## Use
 

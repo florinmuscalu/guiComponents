@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Modernized settings/dialog frame (also used by the notation, report and all the
+  difficulty/selection dialogs). A raised dark panel: a subtle top-lit vertical gradient
+  gives a 3D sheen, with rounded corners and a refined emerald accent border. The darker
+  layer peeking ~3dp along the bottom reads as a raised edge / drop shadow.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Raised-edge shadow: a darker rounded slab the face sits on -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/accent_shadow" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+
+    <!-- Panel face: top-lit gradient (light -> near-black) + emerald border -->
+    <item android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#24252C"
+                android:centerColor="#131319"
+                android:endColor="#0A0A0C" />
+            <corners android:radius="20dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/accent_border" />
+        </shape>
+    </item>
+
+</layer-list>
