@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="gui_chart_today">Astăzi</string>
+  <string name="gui_chart_correct">Răspunsuri corecte</string>
+  <string name="gui_chart_wrong">Răspunsuri greșite</string>
+</resources>

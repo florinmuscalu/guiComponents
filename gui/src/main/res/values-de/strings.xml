@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="gui_chart_today">Heute</string>
+  <string name="gui_chart_correct">Richtige Antworten</string>
+  <string name="gui_chart_wrong">Falsche Antworten</string>
+</resources>
