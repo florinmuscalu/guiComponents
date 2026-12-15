@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Help popup panel — matches the modernized settings/dialog frame (@drawable/fragment_dark):
+     a raised dark panel with a top-lit gradient, rounded corners and an emerald accent border. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Raised-edge shadow -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/accent_shadow" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+
+    <!-- Panel face: top-lit gradient + emerald border -->
+    <item android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#24252C"
+                android:centerColor="#131319"
+                android:endColor="#0A0A0C" />
+            <corners android:radius="20dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/accent_border" />
+        </shape>
+    </item>
+
+</layer-list>
