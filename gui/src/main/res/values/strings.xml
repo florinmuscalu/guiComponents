@@ -5,4 +5,7 @@
   <string name="gui_FractionButton_checkbox" translatable="false">Frac_checkbox</string>
   <string name="gui_FractionButton_view" translatable="false">Frac_view</string>
   <string name="gui_FractionButton_button" translatable="false">Frac_button</string>
+  <string name="gui_chart_today">Today</string>
+  <string name="gui_chart_correct">Correct answers</string>
+  <string name="gui_chart_wrong">Wrong answers</string>
 </resources>
